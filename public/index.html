@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECHOO | Timeline energy only</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-lockup">
+          <div class="brand-mark">E</div>
+          <div>
+            <p id="brandName" class="brand-name">ECHOO</p>
+            <p id="brandTag" class="brand-tag">where the group chat energy hits the timeline</p>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="Primary">
+          <button class="nav-item is-active" type="button" data-action="scroll-top">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 11.5 12 4l9 7.5"></path>
+                <path d="M6.5 10.5V20h11v-9.5"></path>
+              </svg>
+            </span>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" type="button" data-action="set-feed-mode" data-feed-mode="forYou">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="M16.5 16.5 21 21"></path>
+              </svg>
+            </span>
+            <span>For you</span>
+          </button>
+          <button class="nav-item" type="button" data-action="set-feed-mode" data-feed-mode="following">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 8.5a3 3 0 1 0 0-.1Z"></path>
+                <path d="M15.5 9.5a2.5 2.5 0 1 0 0-.1Z"></path>
+                <path d="M3.5 18c1.2-2.4 3-3.5 5.5-3.5s4.3 1.1 5.5 3.5"></path>
+                <path d="M13.5 17c.8-1.5 2.1-2.2 4-2.2 1.4 0 2.5.5 3.3 1.5"></path>
+              </svg>
+            </span>
+            <span>Following</span>
+          </button>
+          <button class="nav-item" type="button" data-action="open-my-profile">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5 19c1.5-3 3.8-4.5 7-4.5s5.5 1.5 7 4.5"></path>
+              </svg>
+            </span>
+            <span>Profile</span>
+          </button>
+          <button class="nav-item" type="button" data-action="open-account-lab">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="7"></circle>
+                <path d="M12 8v8"></path>
+                <path d="M8 12h8"></path>
+              </svg>
+            </span>
+            <span>Account lab</span>
+          </button>
+        </nav>
+
+        <button class="post-launcher" type="button" data-action="jump-composer">Post</button>
+
+        <section class="switcher-card">
+          <p class="section-kicker">Active account</p>
+          <label class="field-label" for="viewerSelect">Switch alt</label>
+          <select id="viewerSelect" class="dark-field" aria-label="Select active account"></select>
+          <p id="viewerStatus" class="switcher-status"></p>
+        </section>
+
+        <section class="circle-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Your circle</p>
+              <h2>People to watch</h2>
+            </div>
+          </div>
+          <div id="memberList" class="member-list"></div>
+        </section>
+      </aside>
+
+      <main class="timeline-column">
+        <header class="timeline-tabs">
+          <button class="tab-button is-active" type="button" data-action="set-feed-mode" data-feed-mode="forYou">
+            For you
+          </button>
+          <button class="tab-button" type="button" data-action="set-feed-mode" data-feed-mode="following">
+            Following
+          </button>
+        </header>
+
+        <section id="composerPanel" class="composer-panel">
+          <div id="composerAvatar" class="avatar avatar-lg"></div>
+          <form id="composerForm" class="composer-form">
+            <textarea
+              id="composerContent"
+              rows="4"
+              maxlength="280"
+              placeholder="What's the lore today?"
+              required
+            ></textarea>
+
+            <div class="composer-meta">
+              <input id="composerLocation" class="dark-field" type="text" maxlength="48" value="ECHOO" required />
+              <select id="composerMood" class="dark-field" required>
+                <option value="Locked in">Locked in</option>
+                <option value="Main feed">Main feed</option>
+                <option value="Soft launch">Soft launch</option>
+                <option value="Lowkey iconic">Lowkey iconic</option>
+                <option value="Too real">Too real</option>
+                <option value="Chronically online">Chronically online</option>
+              </select>
+            </div>
+
+            <div class="composer-actions">
+              <p class="composer-hint">Hot take, soft take, random lore. All valid.</p>
+              <div class="composer-submit">
+                <span id="charCount" class="char-count">0 / 280</span>
+                <button class="primary-button" type="submit">Post</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="promo-panel">
+          <div>
+            <p class="section-kicker">Customize your vibe</p>
+            <h2>Switch alts, keep it curated, stay a little chaotic.</h2>
+            <p>
+              If the timeline feels stale, add a fresh account, follow different people, and give
+              your feed a whole new personality.
+            </p>
+          </div>
+          <button class="secondary-button" type="button" data-action="open-account-lab">Open account lab</button>
+        </section>
+
+        <section id="feedSummary" class="feed-summary"></section>
+        <section id="feedList" class="feed-list"></section>
+      </main>
+
+      <aside class="right-rail">
+        <section class="rail-panel search-panel">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search" />
+        </section>
+
+        <section class="rail-panel premium-panel">
+          <p class="premium-badge">ECHOO+</p>
+          <h2>Stay in the loop</h2>
+          <p>No ads, cleaner analytics, and a feed that feels less loud and more you.</p>
+          <button class="primary-button" type="button" data-action="jump-composer">Try posting</button>
+        </section>
+
+        <section class="rail-panel">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Today's tea</p>
+              <h2>News</h2>
+            </div>
+          </div>
+          <div id="newsList" class="info-list"></div>
+        </section>
+
+        <section class="rail-panel">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">What's happening</p>
+              <h2>Trends</h2>
+            </div>
+          </div>
+          <div id="trendList" class="info-list"></div>
+        </section>
+
+        <section id="profileCard" class="rail-panel profile-panel"></section>
+
+        <section id="accountLab" class="rail-panel account-panel">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Account lab</p>
+              <h2>Add a new account</h2>
+            </div>
+          </div>
+
+          <form id="accountForm" class="account-form">
+            <input id="accountName" class="dark-field" type="text" maxlength="48" placeholder="Display name" required />
+            <input id="accountHandle" class="dark-field" type="text" maxlength="24" placeholder="@handle" required />
+            <input id="accountCity" class="dark-field" type="text" maxlength="48" placeholder="City" required />
+            <input id="accountNiche" class="dark-field" type="text" maxlength="48" placeholder="Vibe / niche" required />
+            <textarea
+              id="accountBio"
+              class="dark-field dark-textarea"
+              rows="4"
+              maxlength="180"
+              placeholder="Bio"
+              required
+            ></textarea>
+            <button class="primary-button" type="submit">Add account</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
